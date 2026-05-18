@@ -1,0 +1,27 @@
+{
+  "success": false,
+  "stage": "docker_jest_supertest",
+  "sandbox_used": true,
+  "docker_image": "node:20-alpine",
+  "exitCode": 1,
+  "detected_routes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "file": "app.js"
+    }
+  ],
+  "errors": [
+    {
+      "message": "got 3 SIGTERM/SIGINTs, forcefully exiting",
+      "file": null,
+      "line": null,
+      "column": null,
+      "stack": "got 3 SIGTERM/SIGINTs, forcefully exiting",
+      "type": "test_failure"
+    }
+  ],
+  "stdout_preview": "",
+  "stderr_preview": "\ngot 3 SIGTERM/SIGINTs, forcefully exiting\n",
+  "pp1_progress_note": "This PP1 Testing Agent uses model-based Jest/Supertest generation, static safety scanning, Docker-based sandbox execution on a temporary project copy, and structured testing-report.json output. Final phase will improve sandbox hardening with non-root users, stricter read-only execution, network-disabled test phase, and coverage metrics."
+}
