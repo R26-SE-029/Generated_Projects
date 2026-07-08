@@ -1,0 +1,72 @@
+{
+  "success": false,
+  "stage": "docker_jest_supertest",
+  "sandbox_used": true,
+  "docker_image": "node:20-alpine",
+  "exitCode": 1,
+  "detected_routes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "file": "controllers/teacherController.js"
+    },
+    {
+      "method": "GET",
+      "path": "/:id",
+      "file": "controllers/teacherController.js"
+    },
+    {
+      "method": "POST",
+      "path": "/",
+      "file": "controllers/teacherController.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/:id",
+      "file": "controllers/teacherController.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/:id",
+      "file": "controllers/teacherController.js"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "file": "routes/teacherRoutes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/:id",
+      "file": "routes/teacherRoutes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/",
+      "file": "routes/teacherRoutes.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/:id",
+      "file": "routes/teacherRoutes.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/:id",
+      "file": "routes/teacherRoutes.js"
+    }
+  ],
+  "errors": [
+    {
+      "message": "Jest test failed: tests/api.test.js",
+      "file": "tests/api.test.js",
+      "line": 12,
+      "column": 37,
+      "stack": "(node:29) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:29) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version\n(node:29) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version\nFAIL tests/api.test.js\n  Generated API validation tests\n    \u2713 App should respond with a valid HTTP response (60 ms)\n    \u2715 GET /teachers should return a list of teachers (54 ms)\n    \u2715 GET /teachers/:id should return a single teacher by ID (11 ms)\n    \u2715 POST /teachers should create a new teacher (11 ms)\n    \u2715 PUT /teachers/:id should update an existing teacher (12 ms)\n    \u2715 DELETE /teachers/:id should delete a teacher (9 ms)\n\n  \u25cf Generated API validation tests \u203a GET /teachers should return a list of teachers\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      10 |   test('GET /teachers should return a list of teachers', async () => {\n      11 |     const res = await request(app).get('/teachers');\n    > 12 |     expect(Array.isArray(res.body)).toBe(true);\n         |                                     ^\n      13 |   });\n      14 |\n      15 |   test('GET /teachers/:id should return a single teacher by ID', async () => {\n\n      at Object.toBe (tests/api.test.js:12:37)\n\n  \u25cf Generated API validation tests \u203a GET /teachers/:id should return a single teacher by ID\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      15 |   test('GET /teachers/:id should return a single teacher by ID', async () => {\n      16 |     const res = await request(app).get('/teachers/1');\n    > 17 |     expect(typeof res.body.name === 'string').toBe(true);\n         |                                               ^\n      18 |   });\n      19 |\n      20 |   test('POST /teachers should create a new teacher', async () => {\n\n      at Object.toBe (tests/api.test.js:17:47)\n\n  \u25cf Generated API validation tests \u203a POST /teachers should create a new teacher\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 201\n    Received: 404\n\n      22 |       .post('/teachers')\n      23 |       .send({ name: 'John Doe', email: 'john.doe@example.com' });\n    > 24 |     expect(res.statusCode).toBe(201);\n         |                            ^\n      25 |   });\n      26 |\n      27 |   test('PUT /teachers/:id should update an existing teacher', async () => {\n\n      at Object.toBe (tests/api.test.js:24:28)\n\n  \u25cf Generated API validation tests \u203a PUT /teachers/:id should update an existing teacher\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 200\n    Received: 404\n\n      29 |       .put('/teachers/1')\n      30 |       .send({ name: 'Jane Doe', email: 'jane.doe@example.com' });\n    > 31 |     expect(res.statusCode).toBe(200);\n         |                            ^\n      32 |   });\n      33 |\n      34 |   test('DELETE /teachers/:id should delete a teacher', async () => {\n\n      at Object.toBe (tests/api.test.js:31:28)\n\n  \u25cf Generated API validation tests \u203a DELETE /teachers/:id should delete a teacher\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 200\n    Received: 404\n\n      34 |   test('DELETE /teachers/:id should delete a teacher', async () => {\n      35 |     const res = await request(app).delete('/teachers/1');\n    > 36 |     expect(res.statusCode).toBe(200);\n         |                            ^\n      37 |   });\n      38 | });\n\n      at Object.toBe (tests/api.test.js:36:28)\n\nTest Suites: 1 failed, 1 total\nTests:       5 failed, 1 passed, 6 total\nSnapshots:   0 total\nTime:        4.978 s\nRan all test suites.\nForce exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?\n\n\nup to date, audited 397 packages in 4s\n\n53 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> teachers-management-system@1.0.0 test\n> NODE_ENV=test node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --forceExit",
+      "type": "test_failure"
+    }
+  ],
+  "stdout_preview": "\nup to date, audited 397 packages in 4s\n\n53 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> teachers-management-system@1.0.0 test\n> NODE_ENV=test node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --forceExit\n\n",
+  "stderr_preview": "(node:29) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:29) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version\n(node:29) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version\nFAIL tests/api.test.js\n  Generated API validation tests\n    \u2713 App should respond with a valid HTTP response (60 ms)\n    \u2715 GET /teachers should return a list of teachers (54 ms)\n    \u2715 GET /teachers/:id should return a single teacher by ID (11 ms)\n    \u2715 POST /teachers should create a new teacher (11 ms)\n    \u2715 PUT /teachers/:id should update an existing teacher (12 ms)\n    \u2715 DELETE /teachers/:id should delete a teacher (9 ms)\n\n  \u25cf Generated API validation tests \u203a GET /teachers should return a list of teachers\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      10 |   test('GET /teachers should return a list of teachers', async () => {\n      11 |     const res = await request(app).get('/teachers');\n    > 12 |     expect(Array.isArray(res.body)).toBe(true);\n         |                                     ^\n      13 |   });\n      14 |\n      15 |   test('GET /teachers/:id should return a single teacher by ID', async () => {\n\n      at Object.toBe (tests/api.test.js:12:37)\n\n  \u25cf Generated API validation tests \u203a GET /teachers/:id should return a single teacher by ID\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      15 |   test('GET /teachers/:id should return a single teacher by ID', async () => {\n      16 |     const res = await request(app).get('/teachers/1');\n    > 17 |     expect(typeof res.body.name === 'string').toBe(true);\n         |                                               ^\n      18 |   });\n      19 |\n      20 |   test('POST /teachers should create a new teacher', async () => {\n\n      at Object.toBe (tests/api.test.js:17:47)\n\n  \u25cf Generated API validation tests \u203a POST /teachers should create a new teacher\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 201\n    Received: 404\n\n      22 |       .post('/teachers')\n      23 |       .send({ name: 'John Doe', email: 'john.doe@example.com' });\n    > 24 |     expect(res.statusCode).toBe(201);\n         |                            ^\n      25 |   });\n      26 |\n      27 |   test('PUT /teachers/:id should update an existing teacher', async () => {\n\n      at Object.toBe (tests/api.test.js:24:28)\n\n  \u25cf Generated API validation tests \u203a PUT /teachers/:id should update an existing teacher\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 200\n    Received: 404\n\n      29 |       .put('/teachers/1')\n      30 |       .se",
+  "pp1_progress_note": "This PP1 Testing Agent uses model-based Jest/Supertest generation, static safety scanning, Docker-based sandbox execution on a temporary project copy, and structured testing-report.json output. Final phase will improve sandbox hardening with non-root users, stricter read-only execution, network-disabled test phase, and coverage metrics."
+}
