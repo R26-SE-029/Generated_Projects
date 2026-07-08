@@ -1,16 +1,15 @@
-// middleware/errorHandler.js
-
 import express from 'express';
-import { HttpError } from 'http-errors';
+import { errorHandler } from './middleware/errorHandler.js';
 
-const errorHandler = (err, req, res, next) => {
-  if (err instanceof HttpError) {
-    return res.status(err.statusCode).json({ message: err.message });
-  }
+const app = express();
 
-  console.error('An error occurred:', err);
-  const genericError = new HttpError(500, 'Internal Server Error');
-  return res.status(genericError.statusCode).json({ message: genericError.message });
-};
+app.use(express.json());
 
-export default errorHandler;
+if (process.env.NODE_ENV !== 'test') {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+export default app;

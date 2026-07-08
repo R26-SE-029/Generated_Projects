@@ -1,35 +1,23 @@
 // models/User.js
 
 import mongoose from 'mongoose';
-import bcryptjs from 'bcryptjs';
 
-const UserSchema = new mongoose.Schema({
+const userSchema = new mongoose.Schema({
   username: {
     type: String,
     required: true,
-    unique: true
   },
   email: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
   },
   password: {
     type: String,
-    required: true
-  }
-}, { timestamps: true });
-
-UserSchema.pre('save', async function (next) {
-  try {
-    const salt = await bcryptjs.genSalt(10);
-    this.password = await bcryptjs.hash(this.password, salt);
-    next();
-  } catch (error) {
-    next(error);
-  }
+    required: true,
+  },
 });
 
-const User = mongoose.model('User', UserSchema);
+userSchema.set('timestamps', true);
 
-export default User;
+export default mongoose.model('User', userSchema);

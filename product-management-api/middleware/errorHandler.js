@@ -1,17 +1,11 @@
-// middleware/errorHandler.js
+import { json } from 'express';
+import { connectDB } from './config/db.js';
 
-import express from 'express';
-import { HttpError } from './httpError';
+export const errorHandler = (err, req, res, next) => {
+  const statusCode = err.statusCode || 500;
 
-function errorHandler(err, req, res, next) {
-  console.error('Error:', err);
-
-  if (err instanceof HttpError) {
-    return res.status(err.statusCode).json({ error: err.message });
-  }
-
-  const genericError = new HttpError(500, 'Internal Server Error');
-  return res.status(genericError.statusCode).json({ error: genericError.message });
-}
-
-export default errorHandler;
+  res.status(statusCode).json({
+    success: false,
+    message: err.message || 'Server Error',
+  });
+};

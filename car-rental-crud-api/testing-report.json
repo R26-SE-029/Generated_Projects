@@ -1,0 +1,97 @@
+{
+  "success": false,
+  "stage": "docker_jest_supertest",
+  "sandbox_used": true,
+  "docker_image": "node:20-alpine",
+  "exitCode": 1,
+  "detected_routes": [
+    {
+      "method": "POST",
+      "path": "/",
+      "file": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "file": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/:id",
+      "file": "app.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/:id",
+      "file": "app.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/:id",
+      "file": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/",
+      "file": "controllers/carController.js"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "file": "controllers/carController.js"
+    },
+    {
+      "method": "GET",
+      "path": "/:id",
+      "file": "controllers/carController.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/:id",
+      "file": "controllers/carController.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/:id",
+      "file": "controllers/carController.js"
+    },
+    {
+      "method": "POST",
+      "path": "/",
+      "file": "routes/carRoutes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "file": "routes/carRoutes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/:id",
+      "file": "routes/carRoutes.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/:id",
+      "file": "routes/carRoutes.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/:id",
+      "file": "routes/carRoutes.js"
+    }
+  ],
+  "errors": [
+    {
+      "message": "Cannot find module '../models/Task.js'",
+      "file": "resolver.js",
+      "line": 427,
+      "column": 11,
+      "stack": "npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated superagent@8.1.2: Please upgrade to superagent v10.2.2+, see release notes at https://github.com/forwardemail/superagent/releases/tag/v10.2.2 - maintenance is supported by Forward Email @ https://forwardemail.net\nnpm warn deprecated supertest@6.3.4: Please upgrade to supertest v7.1.3+, see release notes at https://github.com/forwardemail/supertest/releases/tag/v7.1.3 - maintenance is supported by Forward Email @ https://forwardemail.net\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 11.18.0\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0\nnpm notice To update run: npm install -g npm@11.18.0\nnpm notice\nFAIL tests/api.test.js\n  \u25cf Test suite failed to run\n\n    Cannot find module '../models/Task.js' from 'app.js'\n\n      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        2.693 s\nRan all test suites.\n(node:29) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n\nadded 396 packages, and audited 397 packages in 1m\n\n53 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> car-rental-crud-api@1.0.0 test\n> NODE_ENV=test node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+      "type": "module"
+    }
+  ],
+  "stdout_preview": "\nadded 396 packages, and audited 397 packages in 1m\n\n53 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> car-rental-crud-api@1.0.0 test\n> NODE_ENV=test node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand\n\n",
+  "stderr_preview": "npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated superagent@8.1.2: Please upgrade to superagent v10.2.2+, see release notes at https://github.com/forwardemail/superagent/releases/tag/v10.2.2 - maintenance is supported by Forward Email @ https://forwardemail.net\nnpm warn deprecated supertest@6.3.4: Please upgrade to supertest v7.1.3+, see release notes at https://github.com/forwardemail/supertest/releases/tag/v7.1.3 - maintenance is supported by Forward Email @ https://forwardemail.net\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 11.18.0\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0\nnpm notice To update run: npm install -g npm@11.18.0\nnpm notice\nFAIL tests/api.test.js\n  \u25cf Test suite failed to run\n\n    Cannot find module '../models/Task.js' from 'app.js'\n\n      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        2.693 s\nRan all test suites.\n(node:29) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "pp1_progress_note": "This PP1 Testing Agent uses model-based Jest/Supertest generation, static safety scanning, Docker-based sandbox execution on a temporary project copy, and structured testing-report.json output. Final phase will improve sandbox hardening with non-root users, stricter read-only execution, network-disabled test phase, and coverage metrics."
+}

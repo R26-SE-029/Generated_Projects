@@ -1,110 +1,59 @@
-// routes/productRoutes.js
-
 import express from 'express';
-import { validate } from 'express-validator';
-import Product from '../models/Product.js';
-import auth from '../middleware/auth.js';
-import errorHandler from '../middleware/errorHandler.js';
+import { getAllProducts, getProductById, createProduct, updateProduct, deleteProduct } from '../controllers/productController.js';
 
 const router = express.Router();
 
-// Create a new product
-router.post('/', async (req, res) => {
-  try {
-    const { name, description, price, stock } = req.body;
-
-    // Validate the request body
-    await validate([
-      { name: 'name', notEmpty: true },
-      { description: 'description', notEmpty: true },
-      { price: 'price', notEmpty: true },
-      { stock: 'stock', notEmpty: true }
-    ], req.body);
-
-    const product = new Product({
-      name,
-      description,
-      price,
-      stock
-    });
-
-    await product.save();
-
-    res.status(201).json(product);
-  } catch (error) {
-    errorHandler(res, error);
-  }
-});
-
-// Get all products
 router.get('/', async (req, res) => {
   try {
-    const products = await Product.find().populate('user', 'name');
+    const products = await getAllProducts();
     res.json(products);
   } catch (error) {
-    errorHandler(res, error);
+    next(error);
   }
 });
 
-// Get a single product by ID
 router.get('/:id', async (req, res) => {
   try {
-    const product = await Product.findById(req.params.id).populate('user', 'name');
-
+    const product = await getProductById(req.params.id);
     if (!product) {
       return res.status(404).json({ message: 'Product not found' });
     }
-
     res.json(product);
   } catch (error) {
-    errorHandler(res, error);
+    next(error);
   }
 });
 
-// Update a product by ID
-router.put('/:id', auth, async (req, res) => {
+router.post('/', async (req, res) => {
   try {
-    const { name, description, price, stock } = req.body;
-
-    // Validate the request body
-    await validate([
-      { name: 'name', notEmpty: true },
-      { description: 'description', notEmpty: true },
-      { price: 'price', notEmpty: true },
-      { stock: 'stock', notEmpty: true }
-    ], req.body);
-
-    const product = await Product.findByIdAndUpdate(req.params.id, {
-      name,
-      description,
-      price,
-      stock
-    }, { new: true });
-
-    if (!product) {
-      return res.status(404).json({ message: 'Product not found' });
-    }
-
-    res.json(product);
+    const product = await createProduct(req.body);
+    res.status(201).json(product);
   } catch (error) {
-    errorHandler(res, error);
+    next(error);
   }
 });
 
-// Delete a product by ID
-router.delete('/:id', auth, async (req, res) => {
+router.put('/:id', async (req, res) => {
   try {
-    const product = await Product.findById(req.params.id);
-
-    if (!product) {
+    const updatedProduct = await updateProduct(req.params.id, req.body);
+    if (!updatedProduct) {
       return res.status(404).json({ message: 'Product not found' });
     }
-
-    await product.remove();
-
-    res.json({ message: 'Product deleted successfully' });
+    res.json(updatedProduct);
   } catch (error) {
-    errorHandler(res, error);
+    next(error);
+  }
+});
+
+router.delete('/:id', async (req, res) => {
+  try {
+    const deletedProduct = await deleteProduct(req.params.id);
+    if (!deletedProduct) {
+      return res.status(404).json({ message: 'Product not found' });
+    }
+    res.json(deletedProduct);
+  } catch (error) {
+    next(error);
   }
 });
 
